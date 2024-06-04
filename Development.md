@@ -20,9 +20,8 @@ The TSH rewrite requires Node.js (for NPM) for compiling the React frontend usin
 
 ## macOS
 
-1. Download [Node.js](https://nodejs.org/). There are two approaches with this:
-    1. The easiest method is through [Homebrew](https://brew.sh/) and running `brew install nodejs`
-    2. The other way is through the Node.js installer, but this doesn't keep Node up to date!
+1. Download Node.js via [Homebrew](https://brew.sh/).
+    1. This is accomplished by running `brew install node`
 2. Download [Python](https://www.python.org/downloads/macos/).
     1. If you installed Homebrew from above, this can also be set up with `brew install python`
 3. `git clone` the repository,
