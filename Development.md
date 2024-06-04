@@ -1,6 +1,9 @@
 # Getting Started
 
-It's recommended to install Node.js (for NPM) and Python 3, then run `npm run setup` (`npm run setup:win` on Windows) to install Python dependencies and `npm install` to install JavaScript dependencies.
+It's recommended to install Node.js (for NPM) and Python 3, then:
+
+- `npm run setup` (`npm run setup:win` on Windows) to install Python dependencies, 
+- `npm install` to install JavaScript dependencies.
 
 Other commands:
 
