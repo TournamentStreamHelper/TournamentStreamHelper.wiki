@@ -13,9 +13,9 @@ The TSH rewrite requires Node.js (for NPM) for compiling the React frontend usin
     3. Python can also be installed through the Windows Store.
 3. `git clone` the repository,
 4. Open PowerShell and `cd` to the TSH directory that has `package.json`/`poetry.lock` etc.
-5. Run the following commands: (Only needing to do them _once_!)
-    1. `npm install` to install all React and JavaScript dependencies
-    2. `npm run setup:win` to create a Python virtual environment and install all Python dependencies (and should this fail, check that Python is in your PATH e.g. `echo $env:PATH`)
+5. Run `npm run setup:win` to install JS dependencies, create a Python virtual environment, and install all Python dependencies.
+    1. Should this fail, check that Python is in your PATH e.g. `echo $env:PATH`
+    2. You only need to run this command once on `git clone`!
 6. `npm run dev:win` to launch the server. This will also load React with HMR (hot module reloading) so that changes made live will appear in the browser.
 
 ## macOS
@@ -26,9 +26,9 @@ The TSH rewrite requires Node.js (for NPM) for compiling the React frontend usin
     1. If you installed Homebrew from above, this can also be set up with `brew install python`
 3. `git clone` the repository,
 4. Open Terminal and `cd` to the TSH directory that has `package.json`/`poetry.lock` etc.
-5. Run the following commands: (Only needing to do them _once_!)
-    1. `npm install` to install all React and JavaScript dependencies
-    2. `npm run setup` to create a Python virtual environment and install all Python dependencies (and should this fail, check that Python is in your PATH e.g. `echo $PATH`)
+5. Run `npm run setup` to install JS dependencies, create a Python virtual environment, and install all Python dependencies.
+    1. Should this fail, check that Python is in your PATH e.g. `echo $PATH`
+    2. You only need to run this command once on `git clone`!
 6. `npm run dev` to launch the server. This will also load React with HMR (hot module reloading) so that changes made live will appear in the browser.
 
 ## Linux
@@ -37,16 +37,16 @@ The TSH rewrite requires Node.js (for NPM) for compiling the React frontend usin
 2. Download `python3` via your distribution's package manager.
 3. `git clone` the repository,
 4. Open Terminal and `cd` to the TSH directory that has `package.json`/`poetry.lock` etc.
-5. Run the following commands: (Only needing to do them _once_!)
-    1. `npm install` to install all React and JavaScript dependencies
-    2. `npm run setup` to create a Python virtual environment and install all Python dependencies (and should this fail, check that Python is in your PATH e.g. `echo $PATH`)
+5. Run `npm run setup` to install JS dependencies, create a Python virtual environment, and install all Python dependencies.
+    1. Should this fail, check that Python is in your PATH e.g. `echo $PATH`
+    2. You only need to run this command once on `git clone`!
 6. `npm run dev` to launch the server. This will also load React with HMR (hot module reloading) so that changes made live will appear in the browser.
 
 ## After installation
 
 - `npm run dev` (`npm run dev:win` on Windows) to run the developer environment with hot-module reloading.
 - `npm run server` (`npm run server:win` on Windows) to run the server only and _not_ compile the React frontend.
-- `npm run build` to compile the frontend for use by FastAPI.
+- `npm run build` to compile the frontend for use by FastAPI. If you get a "missing ./dist/assets" error when launching the server, run this.
 
 # Dependencies in Use
 
