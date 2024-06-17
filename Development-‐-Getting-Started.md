@@ -1,5 +1,3 @@
-# Getting Started
-
 The TSH rewrite requires Node.js (for NPM) for compiling the React frontend using Vite, and Python 3 for the FastAPI server.
 
 ## Windows
@@ -41,27 +39,3 @@ The TSH rewrite requires Node.js (for NPM) for compiling the React frontend usin
 - `npm run dev` (`npm run dev:win` on Windows) to run the developer environment with hot-module reloading.
 - `npm run server` (`npm run server:win` on Windows) to run the server only and _not_ compile the React frontend.
 - `npm run build` to compile the frontend for use by FastAPI. If you get a "missing ./dist/assets" error when launching the server, run this.
-
-# Dependencies
-
-Python:
-
-- asyncio
-- [FastAPI](https://fastapi.tiangolo.com/) for server-side rendering and REST APIs
-- [httpx](https://www.python-httpx.org/async/) for asyncio web requests
-- [loguru](https://github.com/Delgan/loguru) for logging
-- [Socket.io](https://python-socketio.readthedocs.io/en/stable/server.html#uvicorn-daphne-and-other-asgi-servers) for communication to/from React
-- [...and more](https://github.com/TournamentStreamHelper/TournamentStreamHelper/blob/main/pyproject.toml)
-
-React:
-
-- React 18
-- [Material UI](https://mui.com/material-ui/all-components/)
-- [react-router](https://reactrouter.com/en/main/start/overview)
-- [react-intl](https://formatjs.io/docs/react-intl/) for i18n
-- [zustand](https://github.com/pmndrs/zustand) for state management
-- [...and more](https://github.com/TournamentStreamHelper/TournamentStreamHelper/blob/main/package.json)
-
-# Roadmap
-
-(To be edited)
