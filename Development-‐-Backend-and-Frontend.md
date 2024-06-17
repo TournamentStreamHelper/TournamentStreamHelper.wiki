@@ -81,4 +81,114 @@ For more information on loguru, [see the documentation for it](https://loguru.re
 
 # Frontend
 
-[...to be added...]
+The frontend side uses [React](https://react.dev/learn) as well as [Material UI](https://mui.com/material-ui/all-components/) with capability for theming colours.
+
+## Adding a New Route
+
+Different tabs and navigation pages will be in use by [React Router](https://reactrouter.com/en/main/start/tutorial#the-root-route), which is defined in [src/components/router.jsx](https://github.com/TournamentStreamHelper/TournamentStreamHelper/blob/main/src/components/router.jsx).
+
+The first step will be to define a route inside `src/routes`, e.g. `my_thing.jsx`:
+
+```
+export default function MyThing() {
+    return (
+        <p>Hello!</p>
+    );
+}
+```
+
+In `src/components/router.jsx`, we import our MyThing component and define it as a route:
+
+```
+// [...all the imports here...]
+import MyThing from '../routes/my_thing.jsx';
+
+export const router = createBrowserRouter([
+  // [...all of the logic for defining routes are here, add a new object to the array below...]
+  {
+    path: "/my_thing",
+    element: <MyThing />,
+    ]
+  }
+]);
+```
+
+Now, if we navigated to `/my_thing` when heading to the TSH frontend, we'll be able to see the `MyThing` component render.
+
+In addition to adding a route, it is possible to add child routes to the main route, handle loading, and much more on the [tutorial pages of react-router](https://reactrouter.com/en/main/start/tutorial#nested-routes).
+
+## Socket.io and the Backend
+
+Since TSH has a Socket.io instance running as a React Context, there's no need to open connections or disconnections, and you can grab the instance at any time. To avoid constant re-renders every time an event is sent or received, React's `useEffect` is necessary whenever defining event handlers. The Socket.io context lives at [src/context/socket.jsx](https://github.com/TournamentStreamHelper/TournamentStreamHelper/blob/main/src/context/socket.jsx).
+
+There's two options you can use:
+
+```
+// [...imports and such...]
+import { useSocket } from '../context/socket';
+
+export default function MyThing() {
+    const [name, setName] = useState("");
+    const socket = useSocket();
+
+    const handleSettingName = ({ result }) => {
+        setName(result);
+    }
+
+    const handleEmit = (name) => {
+        // Send the 'v1.my_thing' event to the backend and get the JSON
+        socket.emit('v1.my_thing', 'Alice');
+    }
+
+    useEffect(() => {
+        // Component is mounted - define functions beforehand
+        socket.on('my_thing', handleSettingName);
+
+        // Go send to the backend that we want the name
+
+        return () => {
+            // Component is unmounted - required!
+            socket.off('my_thing', handleSettingName);
+        }
+    });
+
+    return (
+        name == '' ?
+            <button onClick={handleEmit}>Say Hello to Alice</button> : 
+            <p>name</p>
+    );
+}
+```
+
+...or:
+
+```
+// [...imports and such...]
+import { useSocket, useSocketSubscribe } from '../context/socket';
+
+export default function MyThing() {
+    const [name, setName] = useState("");
+    const socket = useSocket();
+
+    const handleSettingName = ({ result }) => {
+        setName(result);
+    }
+
+    const handleEmit = (name) => {
+        // Send the 'v1.my_thing' event to the backend and get the JSON
+        socket.emit('v1.my_thing', 'Alice');
+    }
+
+    useSocketSubscribe('my_thing', handleSettingName);
+
+    return (
+        name == '' ?
+            <button onClick={handleEmit}>Say Hello to Alice</button> : 
+            <p>name</p>
+    );
+}
+```
+
+## i18n / Translations
+
+Translating strings is handled in the [src/lang](https://github.com/TournamentStreamHelper/TournamentStreamHelper/tree/main/src/lang) directory. See the [Format.JS](https://formatjs.io/docs/react-intl/components/) documents as to how to use `react-intl`.
