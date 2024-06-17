@@ -150,7 +150,7 @@ export default function MyThing() {
             // Component is unmounted - required!
             socket.off('my_thing', handleSettingName);
         }
-    });
+    }, [handleSettingName]);
 
     return (
         name == '' ?
