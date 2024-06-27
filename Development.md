@@ -141,25 +141,24 @@ export default function MyThing() {
 }
 ```
 
-In `src/components/router.jsx`, we import our MyThing component and define it as a route:
+In `src/routes/root.jsx`, we import our MyThing component and define it as a route:
 
 ```
 // [...all the imports here...]
 import MyThing from '../routes/my_thing.jsx';
 
-export const router = createBrowserRouter([
+const allTabs = [
   // [...all of the logic for defining routes are here, add a new object to the array below...]
   {
-    path: "/my_thing",
-    element: <MyThing />,
+    "name": "My Thing",
+    "path": "/my_thing",
+    "render": <MyThing />,
     ]
   }
-]);
+];
 ```
 
 Now, if we navigated to `/my_thing` when heading to the TSH frontend, we'll be able to see the `MyThing` component render.
-
-In addition to adding a route, it is possible to add child routes to the main route, handle loading, and much more on the [tutorial pages of react-router](https://reactrouter.com/en/main/start/tutorial#nested-routes).
 
 ## Socket.io and the Backend
 
