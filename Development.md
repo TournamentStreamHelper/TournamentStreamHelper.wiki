@@ -5,10 +5,10 @@ The TSH rewrite requires Node.js (for NPM) for compiling the React frontend usin
 ## Windows
 
 1. Download [Node.js](https://nodejs.org/). There are two approaches with this:
-    1. The easiest method is through [Chocolatey](https://chocolatey.org/install) and running `choco install nodejs`
+    1. The easiest method is through [WinGet](https://winget.run/pkg/OpenJS/NodeJS) and running `winget install -e --id OpenJS.NodeJS` in PowerShell Administrator.
     2. The other way is through the Node.js installer, but this doesn't keep Node up to date!
 2. Download [Python](https://www.python.org/downloads/windows/).
-    1. If you installed Chocolatey from above, this can also be set up with `choco install python`
+    1. With WinGet, this can also be set up with `winget install --id=Python.Python.3.13  -e` (Replace 3.13 with the latest version.)
     2. The Python installer from the link above can also accomplish this.
     3. Python can also be installed through the Windows Store.
 3. `git clone [url]` the repository
